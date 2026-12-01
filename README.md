@@ -23,7 +23,7 @@ platforms that support it.
 
 ```toml
 [target.'cfg(target_vendor = "apple")'.dependencies]
-mach2 = "0.7"
+mach2 = "0.8"
 ```
 
 ### Breaking change policy
