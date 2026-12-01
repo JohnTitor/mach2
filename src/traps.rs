@@ -5,7 +5,8 @@ use crate::port::{mach_port_name_t, mach_port_t};
 use core::ffi::c_int;
 
 unsafe extern "C" {
-    static mach_task_self_: mach_port_t;
+    // libSystem updates the cached port in the child after fork.
+    static mut mach_task_self_: mach_port_t;
 
     pub fn task_for_pid(
         target_tport: mach_port_name_t,
@@ -28,13 +29,24 @@ unsafe extern "C" {
     pub fn thread_set_x86_64_compat(enable: u32) -> kern_return_t;
 }
 
-#[allow(clippy::missing_safety_doc)] // FIXME
+/// Returns the name of libSystem's send right for the current task.
+///
+/// # Safety
+///
+/// libSystem must have initialized the task port in this process. The read of
+/// `mach_task_self_` must not race with a write.
 pub unsafe fn mach_task_self() -> mach_port_t {
+    // SAFETY: The caller guarantees that the cached port is initialized and the read is race-free.
     unsafe { mach_task_self_ }
 }
 
-#[allow(clippy::missing_safety_doc)] // FIXME
+/// Returns the current task's port name.
+///
+/// # Safety
+///
+/// The caller must meet the requirements of [`mach_task_self`].
 pub unsafe fn current_task() -> mach_port_t {
+    // SAFETY: The caller upholds the contract of mach_task_self.
     unsafe { mach_task_self() }
 }
 

@@ -21,14 +21,27 @@ pub unsafe fn vm_round_page(x: vm_size_t) -> vm_size_t {
     unsafe { vm_trunc_page(x + (vm_page_size - 1)) }
 }
 
-#[allow(clippy::missing_safety_doc)] // FIXME
+/// Rounds `x` down to a Mach VM page boundary.
+///
+/// # Safety
+///
+/// libSystem must initialize [`vm_page_mask`] before any Rust code runs, and
+/// the mask must remain unchanged thereafter.
 pub unsafe fn mach_vm_trunc_page(x: mach_vm_offset_t) -> mach_vm_offset_t {
-    unsafe { x & !(vm_page_mask as mach_vm_size_t) }
+    // SAFETY: The caller guarantees the page mask is initialized and immutable.
+    let mask = unsafe { vm_page_mask } as mach_vm_size_t;
+    x & !mask
 }
 
-#[allow(clippy::missing_safety_doc)] // FIXME
+/// Rounds `x` up to a Mach VM page boundary.
+///
+/// # Safety
+///
+/// The requirements on [`vm_page_mask`] are the same as for [`mach_vm_trunc_page`].
 pub unsafe fn mach_vm_round_page(x: mach_vm_offset_t) -> mach_vm_offset_t {
-    unsafe { (x + vm_page_mask as mach_vm_size_t) & !(vm_page_mask as mach_vm_size_t) }
+    // SAFETY: The caller guarantees the page mask is initialized and immutable.
+    let mask = unsafe { vm_page_mask } as mach_vm_size_t;
+    (x + mask) & !mask
 }
 
 #[cfg(test)]
