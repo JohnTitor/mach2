@@ -18,3 +18,16 @@ pub struct mach_header {
     pub sizeofcmds: u32,
     pub flags: u32,
 }
+
+#[repr(C)]
+#[derive(Copy, Clone, Debug)]
+pub struct mach_header_64 {
+    pub magic: u32,
+    pub cputype: cpu_type_t,
+    pub cpusubtype: cpu_subtype_t,
+    pub filetype: u32,
+    pub ncmds: u32,
+    pub sizeofcmds: u32,
+    pub flags: u32,
+    pub reserved: u32,
+}
