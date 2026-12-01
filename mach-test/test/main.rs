@@ -73,7 +73,7 @@ use mach2::vm_types::*;
 
 // Imported by mach, but kept private:
 unsafe extern "C" {
-    static mach_task_self_: mach_port_t;
+    static mut mach_task_self_: mach_port_t;
 }
 
 include!(concat!(env!("OUT_DIR"), "/all.rs"));
