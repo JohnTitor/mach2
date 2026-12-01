@@ -217,5 +217,5 @@ fn main() {
 
     // Generate the tests, passing the path to the `*-sys` library as well as
     // the module to generate.
-    ctest::generate_test(&mut cfg, "../src/lib.rs", "all.rs").unwrap();
+    cfg.build_test("../src/lib.rs", "all.rs");
 }

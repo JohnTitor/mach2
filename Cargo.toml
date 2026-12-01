@@ -18,5 +18,10 @@ unstable = []
 [workspace]
 members = ["mach-test"]
 
+[patch.crates-io]
+# FIXME: remove them once upstream supports it.
+proc-macro2 = { git = "https://github.com/JohnTitor/proc-macro2", branch = "support-k-keyword" }
+syn = { git = "https://github.com/JohnTitor/syn", branch = "support-k-keyword" }
+
 [package.metadata.docs.rs]
 default-target = "aarch64-apple-darwin"
