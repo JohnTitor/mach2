@@ -1,7 +1,7 @@
 //! This module roughly corresponds to `mach-o/dyld.h`.
 
 use crate::loader::mach_header;
-use core::ffi::{c_char, c_void};
+use core::ffi::{c_char, c_int, c_void};
 
 unsafe extern "C" {
     pub fn _dyld_image_count() -> u32;
@@ -9,4 +9,5 @@ unsafe extern "C" {
     pub fn _dyld_get_image_vmaddr_slide(image_index: u32) -> isize;
     pub fn _dyld_get_image_name(image_index: u32) -> *const c_char;
     pub fn _dyld_get_dlopen_image_header(handle: *mut c_void) -> *const mach_header;
+    pub fn _NSGetExecutablePath(buf: *mut c_char, bufsize: *mut u32) -> c_int;
 }

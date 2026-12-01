@@ -205,10 +205,8 @@ pub const VM_FLAGS_SUPERPAGE_NONE: c_int = SUPERPAGE_NONE << VM_FLAGS_SUPERPAGE_
 /// Deprecated by SDK 27.2: superpages are unsupported on current hardware.
 pub const VM_FLAGS_SUPERPAGE_SIZE_ANY: c_int = SUPERPAGE_SIZE_ANY << VM_FLAGS_SUPERPAGE_SHIFT;
 /// Deprecated by SDK 27.2: superpages are unsupported on current hardware.
-#[cfg(target_arch = "x86_64")]
 pub const SUPERPAGE_SIZE_2MB: c_int = 2;
 /// Deprecated by SDK 27.2: superpages are unsupported on current hardware.
-#[cfg(target_arch = "x86_64")]
 pub const VM_FLAGS_SUPERPAGE_SIZE_2MB: c_int = SUPERPAGE_SIZE_2MB << VM_FLAGS_SUPERPAGE_SHIFT;
 
 pub const VM_REALLOCATE_DEALLOCATE_SOURCE: c_int = 0;
