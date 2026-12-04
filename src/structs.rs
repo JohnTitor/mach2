@@ -1,7 +1,17 @@
 //! This module corresponds to `mach/i386/_structs.h` and `mach/arm/_structs.h`.
+//! The `*_state_hdr_t` headers come from `mach/i386/thread_status.h` and `mach/arm/thread_status.h`.
 
 use crate::message::mach_msg_type_number_t;
 use core::ffi::c_int;
+
+/// Header of the unified ARM thread states (`ARM_UNIFIED_THREAD_STATE`).
+#[cfg(target_arch = "aarch64")]
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Default, Hash, PartialOrd, PartialEq, Eq, Ord)]
+pub struct arm_state_hdr_t {
+    pub flavor: u32,
+    pub count: u32,
+}
 
 #[cfg(target_arch = "aarch64")]
 #[repr(C)]
@@ -25,6 +35,15 @@ impl arm_thread_state64_t {
     pub fn count() -> mach_msg_type_number_t {
         (core::mem::size_of::<Self>() / core::mem::size_of::<c_int>()) as mach_msg_type_number_t
     }
+}
+
+/// Header of the unified x86 thread states (`x86_THREAD_STATE`, `x86_FLOAT_STATE`, ...).
+#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
+#[repr(C)]
+#[derive(Copy, Clone, Debug, Default, Hash, PartialOrd, PartialEq, Eq, Ord)]
+pub struct x86_state_hdr_t {
+    pub flavor: u32,
+    pub count: u32,
 }
 
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
