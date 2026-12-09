@@ -1,6 +1,6 @@
 # mach2
 
-[![Latest Version]][crates.io] [![docs]][docs.rs]
+[![Latest Version]][crates.io] [![Docs]][docs.rs]
 
 A Rust interface to the **user-space** API of the Mach 3.0 kernel exposed in
 `/usr/include/mach` that underlies macOS and is linked via `libSystem` (and
@@ -32,25 +32,33 @@ We do the following steps when an item is changed/removed on latest toolchain:
 
 1. Deprecate an existing one
 2. Declare a new one under the `unstable` feature
-3. After a month or more since releasing a new version that contains that change,
-  remove/change an older one
+3. After a month or more since releasing a new version that contains that
+   change, remove/change an older one
 
-For instance, if const `FOO` value is changed from `3` to `4`,
-we expose the newer one, i.e. `4`, under `unstable` first.
-So the `unstable` users should notice the change on the first release since deprecating.
-After a month or more, all the users should notice it.
+For instance, if const `FOO` value is changed from `3` to `4`, we expose the
+newer one, i.e. `4`, under `unstable` first. So the `unstable` users should
+notice the change on the first release since deprecating. After a month or more,
+all the users should notice it.
 
 ## Examples
 
-Examples can be found in the [examples](./examples) directory of this repository.
+Examples can be found in the [examples](./examples) directory of this
+repository.
 
-Since [`examples/dump_process_registers.rs`](./examples/dump_process_registers.rs) makes use of the `task_for_pid()` function, which requires elevated privileges, it is necessary to disable System Integrity Protection (SIP) and to be part of the `admin` or `_developer` group in order to run the example. However, do note that disabling SIP is in no way encouraged, and should only be done for development/debugging purposes.
+Since
+[`examples/dump_process_registers.rs`](./examples/dump_process_registers.rs)
+makes use of the `task_for_pid()` function, which requires elevated privileges,
+it is necessary to disable System Integrity Protection (SIP) and to be part of
+the `admin` or `_developer` group in order to run the example. However, do note
+that disabling SIP is in no way encouraged, and should only be done for
+development/debugging purposes.
 
 1. Reboot macOS in recovery mode.
 2. Click on `Options`.
 3. Log in to your user.
 4. In the menu click on `Utilities` and then `Terminal`.
-5. In the terminal type the following command to disable SIP: `csrutil disable` (`csrutil enable` to re-enable SIP).
+5. In the terminal type the following command to disable SIP: `csrutil disable`
+   (`csrutil enable` to re-enable SIP).
 6. Reboot your machine.
 
 To run the example, build it as follows:
@@ -85,9 +93,9 @@ This project is licensed under either of
 
 * A 2-clause BSD License ([LICENSE-BSD](LICENSE-BSD)), or
 * Apache License, Version 2.0, ([LICENSE-APACHE](LICENSE-APACHE) or
-  http://www.apache.org/licenses/LICENSE-2.0)
+  https://www.apache.org/licenses/LICENSE-2.0)
 * MIT license ([LICENSE-MIT](LICENSE-MIT) or
-  http://opensource.org/licenses/MIT)
+  https://opensource.org/license/mit)
 
 at your option.
 
@@ -103,11 +111,11 @@ To locally test the library, run:
 TARGET=x86_64-apple-darwin RUST_VERSION=nightly ./ci/run.sh
 ```
 
-where you can replace the `TARGET` and `RUST_VERSION` with the target you
-want to test (e.g. `aarch64-apple-darwin`) and the Rust version you want to use for
+where you can replace the `TARGET` and `RUST_VERSION` with the target you want
+to test (e.g. `aarch64-apple-darwin`) and the Rust version you want to use for
 the tests (e.g. `stable` or `nightly`).
 
 [crates.io]: https://crates.io/crates/mach2
 [Latest Version]: https://img.shields.io/crates/v/mach2.svg
-[docs]: https://docs.rs/mach2/badge.svg
+[Docs]: https://docs.rs/mach2/badge.svg
 [docs.rs]: https://docs.rs/mach2
